@@ -97,6 +97,7 @@ export async function activate(context: ExtContext): Promise<void> {
     // initialize AuthUtil earlier to make sure it can listen to connection change events.
     const auth = AuthUtil.instance
     auth.initCodeWhispererHooks()
+    await auth.setVscodeContextProps()
 
     // TODO: is this indirection useful?
     registerDeclaredCommands(
